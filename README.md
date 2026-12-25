@@ -2,6 +2,9 @@
 
 Modelagem do funil **Segredo da Insulina** (referência: [segredo-insulina-quiz.vercel.app](https://segredo-insulina-quiz.vercel.app/)) na estrutura do Projeto Padrão.
 
+> **No ar (GitHub Pages):** https://r6mul6.github.io/segredo-da-insulina/
+> Repositório: https://github.com/r6mul6/segredo-da-insulina
+
 Quiz mobile-first de **28 telas** — capa, 22 interações, análise, diagnóstico, prova social, loading e oferta — com checkout A/B (PayT × LastLink), UTMs e estatísticas personalizadas.
 
 > **Oferta:** R$ 37 (6x R$ 6,94) · âncora R$ 293,80 · garantia de 30 dias · 3 bônus · rotina de 21 dias personalizada.
