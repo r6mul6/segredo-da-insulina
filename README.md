@@ -2,7 +2,8 @@
 
 Modelagem do funil **Segredo da Insulina** (referência: [segredo-insulina-quiz.vercel.app](https://segredo-insulina-quiz.vercel.app/)) na estrutura do Projeto Padrão.
 
-> **No ar (GitHub Pages):** https://r6mul6.github.io/segredo-da-insulina/
+> **No ar — GitHub Pages:** https://r6mul6.github.io/segredo-da-insulina/
+> **No ar — Lovable:** https://simple-project-playground.lovable.app/ (projeto `projeto insulina`, sincronizado via GitHub com `r6mul6/projeto-insulina`)
 > Repositório: https://github.com/r6mul6/segredo-da-insulina
 
 Quiz mobile-first de **28 telas** — capa, 22 interações, análise, diagnóstico, prova social, loading e oferta — com checkout A/B (PayT × LastLink), UTMs e estatísticas personalizadas.
