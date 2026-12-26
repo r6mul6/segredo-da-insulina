@@ -144,7 +144,6 @@
         <div class="cover__glow"></div>
         <img src="assets/img/cover-doutora.webp" alt="Médica especialista com shake cremoso do Segredo da Insulina" class="cover__photo">
         <div class="cover__badge"><span class="emoji">🩺</span><div><b>Médica</b><small>ESPECIALISTA</small></div></div>
-        <div class="cover__tag">a mistura de R$5</div>
       </div>
       <div class="cover__proof"><strong>+12.847 mulheres</strong> já descobriram a versão certa para o seu corpo</div>
       <button type="button" class="btn-quiz-green btn-sm" data-next>QUERO DESCOBRIR MINHA VERSÃO</button>
