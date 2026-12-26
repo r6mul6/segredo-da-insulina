@@ -142,7 +142,7 @@
       <p class="cover__sub">Veja os resultados já nos primeiros dias.</p>
       <div class="cover__hero">
         <div class="cover__glow"></div>
-        <img src="assets/img/cover-doutora.png" alt="Médica segurando a mistura do Segredo da Insulina" class="cover__photo">
+        <img src="assets/img/cover-doutora.webp" alt="Médica especialista com shake cremoso do Segredo da Insulina" class="cover__photo">
         <div class="cover__badge"><span class="emoji">🩺</span><div><b>Médica</b><small>ESPECIALISTA</small></div></div>
         <div class="cover__tag">a mistura de R$5</div>
       </div>

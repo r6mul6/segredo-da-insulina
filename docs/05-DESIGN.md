@@ -26,7 +26,7 @@ Design system em `assets/css/styles.css` — variáveis HSL iguais às da refer�
 | Arquivo | Onde |
 |---|---|
 | `logo.png` | topbar, capa, passo 2 do "como age" |
-| `cover-doutora.png` | capa (padrão) |
+| `cover-doutora.webp` | capa (padrão) — médica especialista com shake cremoso |
 | `cover-antes.jpg` / `cover-depois.jpg` | capa alternativa (`?capa=antes`) |
 | `body-medio.webp`, `body-acima.webp`, `body-sobrepeso.webp`, `body-plussize.webp` | tela 3 |
 | `body-areas.webp` | tela 4 |
