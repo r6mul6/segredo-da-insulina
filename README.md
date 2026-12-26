@@ -74,7 +74,8 @@ Edite `assets/js/config.js`:
 ```js
 priceVariant: "A",                 // "A" = R$ 37 | "B" = R$ 47 (CONTENT.pricing)
 checkout: {
-  mode: "ab",                      // "ab" 50/50 | "payt" | "lastlink"
+  mode: "cakto",                   // "cakto" (padrão) | "ab" 50/50 | "payt" | "lastlink"
+  cakto: "https://pay.cakto.com.br/t97bwkv_759614",
   payt: "https://checkout.payt.com.br/c1335faf...",
   lastlink: "https://lastlink.com/p/C23B1D3A1/checkout-payment/"
 },
@@ -88,8 +89,9 @@ No `index.html`: `window.pixelId` (UTMify) e `facebook-domain-verification` — 
 
 ```
 ?page=28            abre direto na oferta (1..28)
-?ab=payt            força checkout PayT
-?ab=lastlink        força checkout LastLink
+?ab=cakto           força checkout Cakto (padrão)
+?ab=payt            força checkout PayT (legado)
+?ab=lastlink        força checkout LastLink (legado)
 ?capa=antes         capa alternativa (antes/depois)
 ```
 

@@ -32,23 +32,24 @@ Payload (igual ao `/api/track` da referência):
 - Lidas da URL (priority) e persistidas em `localStorage["segredo.utm"]`.
 - Repassadas ao link do checkout junto com `sid` (session id).
 
-## Checkout A/B
+## Checkout (Cakto)
 
-| | PayT | LastLink |
-|---|---|---|
-| URL | `checkout.payt.com.br/c1335faf2cc7c64c3f15e91af7812571` | `lastlink.com/p/C23B1D3A1/checkout-payment/` |
-| `quiz_id` | `segredo-da-insulina` | `segredo-insulina-lastlink` |
+| | Cakto (**padrão**) | PayT (legado) | LastLink (legado) |
+|---|---|---|---|
+| URL | `https://pay.cakto.com.br/t97bwkv_759614` | `checkout.payt.com.br/c1335faf...` | `lastlink.com/p/C23B1D3A1/checkout-payment/` |
+| `quiz_id` | `segredo-da-insulina` | `segredo-da-insulina` | `segredo-insulina-lastlink` |
 
-- 50/50 aleatório, persistido em `localStorage["ab_checkout_v1"]`.
-- Forçar: `?ab=payt` ou `?ab=lastlink`.
-- `APP_CONFIG.checkout.mode`: `"ab"` (padrão) · `"payt"` · `"lastlink"`.
+- `APP_CONFIG.checkout.mode`: **`"cakto"`** (padrão atual) · `"ab"` (volta ao 50/50 PayT x LastLink, persistido em `localStorage["ab_checkout_v1"]`) · `"payt"` · `"lastlink"`.
+- Forçar por URL: `?ab=cakto`, `?ab=payt` ou `?ab=lastlink` (persiste em `localStorage["ab_checkout_v1"]`).
+- O link do checkout recebe as UTMs + `sid` automaticamente (`tracking.js → checkoutUrl()`).
+- O `pixel.js` da UTMify precisa estar configurado com o pixel Cakto/checkout para o `Purchase` (postback).
 
 ## Parâmetros de URL
 
 | Parâmetro | Efeito |
 |---|---|
 | `?page=N` | abre direto na tela N (1..28). Ex.: `?page=28` = oferta |
-| `?ab=payt\|lastlink` | força variante de checkout e persiste |
+| `?ab=cakto\|payt\|lastlink` | força a variante de checkout e persiste |
 | `?capa=antes` | usa a capa alternativa antes/depois |
 
 ## Meta Pixel (fbq) — ID `2166134190771816`
@@ -69,7 +70,7 @@ Base code no `<head>` do `index.html` (e em `src/routes/__root.tsx` no projeto L
 - **Por que `OfferViewed` e não `ViewContent` na tela 28:** o `pixel.js` da UTMify dispara `ViewContent` sozinho via `fbq` a cada carregamento (testado ao vivo). Se o funil também disparasse `ViewContent`, o evento apareceria em dobro no Gerenciador de Eventos. Assim: `ViewContent` = UTMify (carregamento); `OfferViewed` = oferta vista (custom).
 - Cada evento dispara **uma vez por carregamento** (controle `pixelFired`).
 - `value`/`currency` vêm de `APP_CONFIG.price` (37) e `currency: "BRL"`.
-- **`Purchase` não é disparado no funil** — o checkout é externo (PayT/LastLink). Configure o Purchase no gateway (ou via API de Conversões/UTMify postback) apontando para o pixel `2166134190771816`.
+- **`Purchase` não é disparado no funil** — o checkout é externo (Cakto). Configure o Purchase no checkout/UTMify (API de Conversões/postback) apontando para o pixel `2166134190771816`.
 
 ## UTMify / Meta
 

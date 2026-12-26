@@ -32,16 +32,22 @@ window.Track = (function () {
   }
 
   function resolveAb() {
-    const mode = CFG.checkout && CFG.checkout.mode;
-    if (mode === "payt" || mode === "lastlink") return mode;
+    const ck = CFG.checkout || {};
+    const mode = ck.mode || "ab";
+    // 1) override por URL (?ab=cakto|payt|lastlink) — persiste
     try {
       const fromUrl = new URLSearchParams(location.search).get("ab");
-      if (fromUrl === "payt" || fromUrl === "lastlink") {
+      if (fromUrl && ck[fromUrl]) {
         try { localStorage.setItem(AB_KEY, fromUrl); } catch (e) {}
         return fromUrl;
       }
+    } catch (e) {}
+    // 2) modo fixo no config (ex.: "cakto")
+    if (mode !== "ab" && ck[mode]) return mode;
+    // 3) sorteio A/B persistido
+    try {
       const saved = localStorage.getItem(AB_KEY);
-      if (saved === "payt" || saved === "lastlink") return saved;
+      if (saved && ck[saved]) return saved;
     } catch (e) {}
     const picked = Math.random() < 0.5 ? "lastlink" : "payt";
     try { localStorage.setItem(AB_KEY, picked); } catch (e) {}

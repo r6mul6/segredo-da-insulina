@@ -13,17 +13,19 @@ window.APP_CONFIG = {
   guaranteeDays: 30,
   currency: "BRL",
 
-  // Checkout — A/B 50/50 entre PayT e LastLink (igual à referência).
-  // mode: "ab" (sorteia e persiste) | "payt" | "lastlink" (força um)
-  // Override por URL: ?ab=payt  ou  ?ab=lastlink
+  // Checkout — Cakto (padrão). O A/B PayT x LastLink (modo "ab") segue disponível
+  // para teste: mode: "ab" | "payt" | "lastlink" | "cakto".
+  // Override por URL: ?ab=cakto | ?ab=payt | ?ab=lastlink
   checkout: {
-    mode: "ab",
+    mode: "cakto",
+    cakto: "https://pay.cakto.com.br/t97bwkv_759614",
     payt: "https://checkout.payt.com.br/c1335faf2cc7c64c3f15e91af7812571",
     lastlink: "https://lastlink.com/p/C23B1D3A1/checkout-payment/"
   },
 
   // Identificador do quiz enviado ao endpoint de tracking
   quizId: {
+    cakto: "segredo-da-insulina",
     payt: "segredo-da-insulina",
     lastlink: "segredo-insulina-lastlink"
   },
