@@ -36,7 +36,7 @@
  26 Depoimentos (4 antes/depois) → 27 ROTINA PRONTA (loading ~8,5 s)
                     │
                     ▼
- 28 OFERTA  (plano 21 dias + 3 bônus + stack R$293,80 → R$37 + garantia + FAQ)
+ 28 OFERTA  (plano 21 dias + 3 bônus + stack R$293,80 → R$27,90 + garantia + FAQ)
                     │
                     ▼
           CHECKOUT  PayT  ◄── A/B 50/50 ──►  LastLink   (+ UTMs + sid)

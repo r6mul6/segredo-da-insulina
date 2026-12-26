@@ -221,7 +221,7 @@ window.CONTENT = (function () {
   /* ---------------- oferta ---------------- */
 
   const pricing = {
-    A: { price: "R$ 37", installments: "Ou 6x de R$ 6,94", anchor: "R$ 293,80" },
+    A: { price: "R$ 27,90", installments: "Ou em até 12x no cartão", anchor: "R$ 293,80" },
     B: { price: "R$ 47", installments: "Ou 6x de R$ 8,82", anchor: "R$ 293,80" }
   };
 

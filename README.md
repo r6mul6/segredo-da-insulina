@@ -8,7 +8,7 @@ Modelagem do funil **Segredo da Insulina** (referência: [segredo-insulina-quiz.
 
 Quiz mobile-first de **28 telas** — capa, 22 interações, análise, diagnóstico, prova social, loading e oferta — com checkout A/B (PayT × LastLink), UTMs e estatísticas personalizadas.
 
-> **Oferta:** R$ 37 (6x R$ 6,94) · âncora R$ 293,80 · garantia de 30 dias · 3 bônus · rotina de 21 dias personalizada.
+> **Oferta:** R$ 27,90 · âncora R$ 293,80 · garantia de 30 dias · 3 bônus · rotina de 21 dias personalizada.
 > **Público:** mulheres acima de 40 · **Gatilho:** ancoragem no Ozempic (R$ 1.000/mês → R$ 5).
 
 Mobile-first, zero build, roda em qualquer navegador (HTML/CSS/JS puro).
@@ -72,7 +72,7 @@ docs/
 Edite `assets/js/config.js`:
 
 ```js
-priceVariant: "A",                 // "A" = R$ 37 | "B" = R$ 47 (CONTENT.pricing)
+priceVariant: "A",                 // "A" = R$ 27,90 (Cakto) | "B" = R$ 47 (legado)
 checkout: {
   mode: "cakto",                   // "cakto" (padrão) | "ab" 50/50 | "payt" | "lastlink"
   cakto: "https://pay.cakto.com.br/t97bwkv_759614",

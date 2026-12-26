@@ -9,7 +9,7 @@
 - ✅ O **cálculo do IMC**, o mapeamento de alertas por `firstResult` e a **cadeia de prioridade do insight**.
 - ✅ A **previsão** `(peso − meta) × 1,2` e o gráfico SVG.
 - ✅ Os **dois loadings** (durations 1800/1500/1600/1400 ms + 8,5 s).
-- ✅ A **oferta completa**: plano 21 dias, 3 bônus, 8 entregáveis, âncora R$ 293,80, R$ 37 em 6x, garantia 30 dias, 7 FAQs, rodapé.
+- ✅ A **oferta completa**: plano 21 dias, 3 bônus, 8 entregáveis, âncora R$ 293,80, R$ 27,90 (preço Cakto), garantia 30 dias, 7 FAQs, rodapé.
 - ✅ O **checkout A/B 50/50** PayT × LastLink com a mesma chave `ab_checkout_v1` e override `?ab=`.
 - ✅ A **fórmula de vagas** por hora e o **atalho `?page=N`**.
 - ✅ **UTMify** (mesmo pixel) e `facebook-domain-verification`.

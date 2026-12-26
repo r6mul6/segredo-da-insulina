@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    TRACKING — UTMs + sessão + A/B de checkout + dataLayer
    Modelado do /api/track da referência:
      { quiz_id, session_id, event_type, page_number,
@@ -174,7 +174,7 @@ window.Track = (function () {
   }
 
   function funnelPage(page) {
-    const price = CFG.price != null ? CFG.price : 37;
+    const price = CFG.price != null ? CFG.price : 27.9;
 
     if (page === 2 && !pixelFired.quizStart) {
       pixelFired.quizStart = true;
@@ -202,7 +202,7 @@ window.Track = (function () {
   }
 
   function checkoutClick() {
-    const price = CFG.price != null ? CFG.price : 37;
+    const price = CFG.price != null ? CFG.price : 27.9;
     pixelStandard("InitiateCheckout", {
       content_name: CFG.product,
       content_ids: ["segredo-da-insulina"],

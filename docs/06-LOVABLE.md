@@ -56,7 +56,7 @@ Reconstrua/ajuste mantendo FIELMENTE a copy em português e o fluxo:
 4. Personalização: {nome} nas telas 8,10,15,19,25,28; IMC = max(24.9, peso/altura²);
    perda projetada = round((peso − meta) * 1.2); plano de 21 dias usa esses kg;
    vagas = round(8 − (hora−7)*7/16) (8 antes das 7h, 1 após 23h).
-5. Oferta: plano 21 dias + 3 bônus + stack de R$ 293,80 → R$ 37 (6x R$ 6,94) + garantia 30 dias
+5. Oferta: plano 21 dias + 3 bônus + stack de R$ 293,80 → R$ 27,90 + garantia 30 dias
    + FAQ (7 perguntas em acordeão) + CTAs verdes. Dois CTAs "QUERO COMEÇAR" e "QUERO COMEÇAR AGORA! 🔥".
 6. Checkout A/B 50/50: PayT https://checkout.payt.com.br/c1335faf2cc7c64c3f15e91af7812571
    e LastLink https://lastlink.com/p/C23B1D3A1/checkout-payment/ — persistir em localStorage

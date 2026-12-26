@@ -60,16 +60,16 @@ Base code no `<head>` do `index.html` (e em `src/routes/__root.tsx` no projeto L
 |---|---|---|---|
 | `PageView` | padrão | carregamento da página (base code) | — |
 | `QuizStart` | custom | 1ª vez que chega na tela 2 (começou o quiz) | `{ step: 1 }` |
-| `Lead` | padrão | tela 25 — diagnóstico (quiz concluído) | `{ content_name, value: 37, currency: "BRL" }` |
+| `Lead` | padrão | tela 25 — diagnóstico (quiz concluído) | `{ content_name, value: 27.9, currency: "BRL" }` |
 | `QuizComplete` | custom | tela 25 (junto do Lead) | `{ step: 28 }` |
 | `ViewContent` | padrão | **automático do pixel UTMify** a cada carregamento de página | (UTMify) |
-| `OfferViewed` | custom | tela 28 — oferta vista | `{ content_name, content_ids, content_type, value: 37, currency: "BRL" }` |
-| `InitiateCheckout` | padrão | clique em "QUERO COMEÇAR 🥰" / "QUERO COMEÇAR AGORA! 🔥" | `{ content_name, content_ids, content_type, value: 37, currency: "BRL", num_items: 1 }` |
+| `OfferViewed` | custom | tela 28 — oferta vista | `{ content_name, content_ids, content_type, value: 27.9, currency: "BRL" }` |
+| `InitiateCheckout` | padrão | clique em "QUERO COMEÇAR 🥰" / "QUERO COMEÇAR AGORA! 🔥" | `{ content_name, content_ids, content_type, value: 27.9, currency: "BRL", num_items: 1 }` |
 
 - Implementado em `assets/js/tracking.js` (`funnelPage(page)` chamado no `render()` do `app.js`; `checkoutClick()` chamado no clique dos CTAs da oferta).
 - **Por que `OfferViewed` e não `ViewContent` na tela 28:** o `pixel.js` da UTMify dispara `ViewContent` sozinho via `fbq` a cada carregamento (testado ao vivo). Se o funil também disparasse `ViewContent`, o evento apareceria em dobro no Gerenciador de Eventos. Assim: `ViewContent` = UTMify (carregamento); `OfferViewed` = oferta vista (custom).
 - Cada evento dispara **uma vez por carregamento** (controle `pixelFired`).
-- `value`/`currency` vêm de `APP_CONFIG.price` (37) e `currency: "BRL"`.
+- `value`/`currency` vêm de `APP_CONFIG.price` (27.9) e `currency: "BRL"`.
 - **`Purchase` não é disparado no funil** — o checkout é externo (Cakto). Configure o Purchase no checkout/UTMify (API de Conversões/postback) apontando para o pixel `2166134190771816`.
 
 ## UTMify / Meta

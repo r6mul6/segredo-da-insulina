@@ -6,10 +6,10 @@ window.APP_CONFIG = {
   product: "Segredo da Insulina",
 
   // Oferta
-  // "A" → R$ 37 (6x R$ 6,94)  |  "B" → R$ 47 (6x R$ 8,82)
+  // "A" → R$ 27,90 (preço do checkout Cakto)  |  "B" → R$ 47 (legado)
   // O preço/parcelas/anchor ficam em content.js (CONTENT.pricing).
   priceVariant: "A",
-  price: 37,            // valor enviado ao Meta Pixel (InitiateCheckout / ViewContent / Lead)
+  price: 27.9,          // valor enviado ao Meta Pixel (InitiateCheckout / OfferViewed / Lead)
   guaranteeDays: 30,
   currency: "BRL",
 
