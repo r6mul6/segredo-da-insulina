@@ -143,8 +143,10 @@ window.Track = (function () {
      Aqui vão os eventos do funil (disparados pelo número da tela):
        tela 2  → QuizStart (custom)
        tela 25 → Lead + QuizComplete (custom)  = quiz concluído / diagnóstico
-       tela 28 → ViewContent                    = oferta vista
+       tela 28 → OfferViewed (custom)          = oferta vista
        clique  → InitiateCheckout               = CTA de checkout
+     Obs.: o pixel da UTMify já dispara "ViewContent" automático a cada carregamento
+     (por isso a oferta vista usa o custom "OfferViewed" — evita ViewContent duplicado).
      Purchase não é disparado aqui (checkout é externo — PayT/LastLink).
   */
   const pixelFired = {};
@@ -179,9 +181,11 @@ window.Track = (function () {
       pixelCustom("QuizComplete", { step: 28 });
     }
 
-    if (page === 28 && !pixelFired.viewContent) {
-      pixelFired.viewContent = true;
-      pixelStandard("ViewContent", {
+    if (page === 28 && !pixelFired.offerViewed) {
+      // O pixel da UTMify já envia "ViewContent" automático no carregamento da página.
+      // Para não duplicar, a oferta vista entra como evento custom "OfferViewed".
+      pixelFired.offerViewed = true;
+      pixelCustom("OfferViewed", {
         content_name: CFG.product,
         content_ids: ["segredo-da-insulina"],
         content_type: "product",
