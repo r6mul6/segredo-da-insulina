@@ -138,6 +138,71 @@ window.Track = (function () {
     try { if (typeof window.fbq === "function") window.fbq("track", name, payload); } catch (e) {}
   }
 
+  /* ---------------- Meta Pixel (fbq) ----------------
+     PageView: base code no <head>.
+     Aqui vão os eventos do funil (disparados pelo número da tela):
+       tela 2  → QuizStart (custom)
+       tela 25 → Lead + QuizComplete (custom)  = quiz concluído / diagnóstico
+       tela 28 → ViewContent                    = oferta vista
+       clique  → InitiateCheckout               = CTA de checkout
+     Purchase não é disparado aqui (checkout é externo — PayT/LastLink).
+  */
+  const pixelFired = {};
+
+  function pixelStandard(name, data) {
+    try {
+      if (typeof window.fbq !== "function") return;
+      window.fbq("track", name, data || {});
+      if (CFG.debug) console.log("[pixel]", name, data || {});
+    } catch (e) {}
+  }
+
+  function pixelCustom(name, data) {
+    try {
+      if (typeof window.fbq !== "function") return;
+      window.fbq("trackCustom", name, data || {});
+      if (CFG.debug) console.log("[pixel:custom]", name, data || {});
+    } catch (e) {}
+  }
+
+  function funnelPage(page) {
+    const price = CFG.price != null ? CFG.price : 37;
+
+    if (page === 2 && !pixelFired.quizStart) {
+      pixelFired.quizStart = true;
+      pixelCustom("QuizStart", { step: 1 });
+    }
+
+    if (page === 25 && !pixelFired.lead) {
+      pixelFired.lead = true;
+      pixelStandard("Lead", { content_name: CFG.product, value: price, currency: "BRL" });
+      pixelCustom("QuizComplete", { step: 28 });
+    }
+
+    if (page === 28 && !pixelFired.viewContent) {
+      pixelFired.viewContent = true;
+      pixelStandard("ViewContent", {
+        content_name: CFG.product,
+        content_ids: ["segredo-da-insulina"],
+        content_type: "product",
+        value: price,
+        currency: "BRL"
+      });
+    }
+  }
+
+  function checkoutClick() {
+    const price = CFG.price != null ? CFG.price : 37;
+    pixelStandard("InitiateCheckout", {
+      content_name: CFG.product,
+      content_ids: ["segredo-da-insulina"],
+      content_type: "product",
+      value: price,
+      currency: "BRL",
+      num_items: 1
+    });
+  }
+
   // URL do checkout da variante sorteada + UTMs + sid
   function checkoutUrl() {
     const base = (CFG.checkout || {})[abVariant] || "";
@@ -151,7 +216,7 @@ window.Track = (function () {
   }
 
   return {
-    init, event, standard, checkoutUrl,
+    init, event, standard, checkoutUrl, funnelPage, checkoutClick,
     get utm() { return utm; },
     get sessionId() { return sessionId; },
     get abVariant() { return abVariant; },

@@ -51,11 +51,29 @@ Payload (igual ao `/api/track` da referência):
 | `?ab=payt\|lastlink` | força variante de checkout e persiste |
 | `?capa=antes` | usa a capa alternativa antes/depois |
 
+## Meta Pixel (fbq) — ID `2166134190771816`
+
+Base code no `<head>` do `index.html` (e em `src/routes/__root.tsx` no projeto Lovable): `fbq('init', '2166134190771816')` + `fbq('track', 'PageView')` + `<noscript>`.
+
+| Evento | Tipo | Quando dispara | Dados |
+|---|---|---|---|
+| `PageView` | padrão | carregamento da página (base code) | — |
+| `QuizStart` | custom | 1ª vez que chega na tela 2 (começou o quiz) | `{ step: 1 }` |
+| `Lead` | padrão | tela 25 — diagnóstico (quiz concluído) | `{ content_name, value: 37, currency: "BRL" }` |
+| `QuizComplete` | custom | tela 25 (junto do Lead) | `{ step: 28 }` |
+| `ViewContent` | padrão | tela 28 — oferta vista | `{ content_name, content_ids, content_type: "product", value: 37, currency: "BRL" }` |
+| `InitiateCheckout` | padrão | clique em "QUERO COMEÇAR 🥰" / "QUERO COMEÇAR AGORA! 🔥" | `{ content_name, content_ids, content_type, value: 37, currency: "BRL", num_items: 1 }` |
+
+- Implementado em `assets/js/tracking.js` (`funnelPage(page)` chamado no `render()` do `app.js`; `checkoutClick()` chamado no clique dos CTAs da oferta).
+- Cada evento dispara **uma vez por carregamento** (controle `pixelFired`).
+- `value`/`currency` vêm de `APP_CONFIG.price` (37) e `currency: "BRL"`.
+- **`Purchase` não é disparado no funil** — o checkout é externo (PayT/LastLink). Configure o Purchase no gateway (ou via API de Conversões/UTMify postback) apontando para o pixel `2166134190771816`.
+
 ## UTMify / Meta
 
 No `<head>` do `index.html`:
 - `cdn.utmify.com.br/scripts/utms/latest.js` (captura de UTMs)
-- `cdn.utmify.com.br/scripts/pixel/pixel.js` com `window.pixelId = "6a440a436249c9e5d780020d"` (o mesmo da referência)
-- `facebook-domain-verification` = `27nre2xeip4zpbsdu63pkub1ax2gr4`
+- `cdn.utmify.com.br/scripts/pixel/pixel.js` com `window.pixelId = "6b2f0d6c337b8ba25bcdada5"` (pixel UTMify da operação)
+- `facebook-domain-verification` = `27nre2xeip4zpbsdu63pkub1ax2gr4` (troque pelo código do seu domínio no Business Manager do pixel `2166134190771816`)
 
-> Troque pixel/verificação pelos seus antes de publicar.
+> Se aparecer `PageView`/eventos em dobro no Gerenciador de Eventos, é porque o pixel UTMify e o pixel nativo estão ambos ativos: desative o envio automático de um deles (ex.: remover o `pixel.js` da UTMify e manter só o `latest.js`).

@@ -9,8 +9,9 @@ window.APP_CONFIG = {
   // "A" → R$ 37 (6x R$ 6,94)  |  "B" → R$ 47 (6x R$ 8,82)
   // O preço/parcelas/anchor ficam em content.js (CONTENT.pricing).
   priceVariant: "A",
+  price: 37,            // valor enviado ao Meta Pixel (InitiateCheckout / ViewContent / Lead)
   guaranteeDays: 30,
-  currency: "R$",
+  currency: "BRL",
 
   // Checkout — A/B 50/50 entre PayT e LastLink (igual à referência).
   // mode: "ab" (sorteia e persiste) | "payt" | "lastlink" (força um)

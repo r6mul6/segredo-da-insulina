@@ -697,6 +697,7 @@
 
     bind(p);
     T.event("page_view", p);
+    T.funnelPage(p);
   }
 
   function screenFor(p) {
@@ -996,6 +997,7 @@
     $$("[data-checkout]").forEach((a) => {
       a.addEventListener("click", () => {
         T.event("checkout_click", OFFER_PAGE);
+        T.checkoutClick();
       });
     });
 
